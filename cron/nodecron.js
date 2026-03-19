@@ -1,4 +1,5 @@
-// jobs/syncJob.js
+//cron/nodecron.js
+
 const cron = require("node-cron");
 const { MVsync } = require('../controllers/sqlServerdatos.js');
 

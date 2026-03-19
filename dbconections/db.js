@@ -1,3 +1,5 @@
+//dbconnections/db.js
+
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 const logger = require('../logger.js');

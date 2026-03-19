@@ -1,5 +1,6 @@
+//controllers/synccontroller.js
+
 const logger = require('../logger');
-// Debe ser así (sin llaves {} si el export es directo):
 // Importa el objeto y extrae el modelo
 const { Estatustlmkw } = require('../models/mysqlwork.js');
 //funcion secundaria inserción

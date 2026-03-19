@@ -1,3 +1,4 @@
+//controllers/searchcontroller.js
 const logger = require('../logger');
 const functionName = 'Buscar registros';
 
@@ -79,10 +80,11 @@ async function searchRecords(filters) {
                         sequelize.query(`
                             SELECT CASE
                             WHEN EXISTS(
-                            SELECT 1 FROM VALES WHERE VAL_DOCORIGINAL = :docto
-                                AND VAL_SERIEORIGINAL = :serie
-                                AND VAL_STATUS IN ('A')
-                                AND VAL_BORRADO <> '*' ) THEN 'PARCIALMENTE ENTREGADO'
+                            SELECT 1 FROM VALES AS A INNER JOIN SEA010 AS B ON A.VAL_BORDERO = B.EA_NUMBOR AND A.VAL_DOCORIGINAL = B.EA_NUM 
+                            AND A.VAL_SERIEORIGINAL = B.EA_PREFIXO WHERE A.VAL_DOCORIGINAL = :docto
+                                AND A.VAL_SERIEORIGINAL = :serie
+                                AND A.VAL_STATUS IN ('A')
+                                AND A.VAL_BORRADO <> '*' ) THEN 'PARCIALMENTE ENTREGADO'
                             WHEN EXISTS (
                                 SELECT 1 FROM OF_BORDERO b INNER JOIN 
                             SEA010 c ON b.NUMBOR = c.EA_NUMBOR AND c.D_E_L_E_T_ <> '*' WHERE b.NUMBOR = :numbor
@@ -90,6 +92,12 @@ async function searchRecords(filters) {
                             WHEN EXISTS (
                                 SELECT 1 FROM SEA010 WHERE EA_PREFIXO = :serie AND EA_NUM = :docto AND EA_NUMBOR = :numbor
                             ) THEN 'EN PROCESO DE ENTREGA'
+                              WHEN EXISTS(
+                                    SELECT 1 FROM VALES 
+                                    WHERE VAL_DOCORIGINAL = :docto 
+                                        AND VAL_SERIEORIGINAL = :serie
+                                        AND VAL_STATUS IN ('A')
+                                        AND VAL_BORRADO <> '*') THEN 'VALE CREADO'
                             WHEN EXISTS (
                                 SELECT 1 FROM SD2010 WHERE D2_SERIE = :serie AND D2_DOC = :docto
                             ) THEN 'VENTA REALIZADA'
@@ -100,12 +108,13 @@ async function searchRecords(filters) {
                             type: QueryTypes.SELECT
                         }),
                         sequelize.query(`
-                            SELECT VAL_NUMERO, VAL_STATUS
-                            FROM VALES
-                            WHERE VAL_DOCORIGINAL = :docto
-                                AND VAL_SERIEORIGINAL = :serie
-                                AND VAL_STATUS IN ('A')
-                                AND VAL_BORRADO <> '*'
+                            SELECT A.VAL_NUMERO, A.VAL_STATUS, B.VAD_MODOENTREGA 
+                            FROM VALES AS A INNER JOIN VALES_DETALLE AS B ON A.VAL_DOCORIGINAL = B.VAD_DOCORIGINAL AND A.VAL_SERIEORIGINAL = B.VAD_SERIEORIGINAL
+                            WHERE A.VAL_DOCORIGINAL = :docto
+                                AND A.VAL_SERIEORIGINAL = :serie
+                                AND A.VAL_STATUS IN ('A')
+                                AND A.VAL_BORRADO <> '*'
+                                AND B.VAD_MODOENTREGA NOT IN ('PASA', 'TUBERIA')
                         `, {
                             replacements: { docto: registro.docto, serie: registro.serie },
                             type: QueryTypes.SELECT

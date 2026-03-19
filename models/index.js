@@ -1,4 +1,4 @@
-
+//models/index.js
 const Estatustlmk = require('./sqlsmodel');
 
 const Estatustlmkw = require('./mysqlwork')

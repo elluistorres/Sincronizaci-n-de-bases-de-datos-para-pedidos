@@ -1,3 +1,4 @@
+//Routes/index.js
 const express = require('express');
 const router = express.Router();
 const path = require('path');
@@ -35,22 +36,6 @@ router.get('/search', async (req, res) => {
     });
   }
 });
-
-
-// Ruta para mostrar datos de búsqueda
-/*
-router.get('/search', async (req, res) => {
-    try {
-        await MVsync();
-        const results = await searchRecords(req.query);
-        res.json(results);
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message || 'Error interno'
-        });
-    }
-});*/
 
 // API para obtener detalle de vales
 router.get('/api/valesdetalle/:vale/:filial/:docto/:serie', async (req, res) => {

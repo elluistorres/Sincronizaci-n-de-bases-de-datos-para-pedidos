@@ -1,3 +1,4 @@
+//models/sqlsmodel.js
 const { DataTypes } = require('sequelize');
 const { sequelize } = require('../dbconections/db');
 

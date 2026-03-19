@@ -1,4 +1,6 @@
 
+//Public/assets/js/search.js
+
 window.addEventListener('cargarDetalleVale', async function(e) {
     const { vale, filial, docto, serie } = e.detail;
     

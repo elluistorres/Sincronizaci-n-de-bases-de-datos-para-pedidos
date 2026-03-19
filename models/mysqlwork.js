@@ -1,4 +1,4 @@
-
+//models/mysqlwork.js
 const { DataTypes, Op } = require('sequelize'); // Importa Op desde sequelize
 const { sequelizesqlw } = require('../dbconections/db');
 

@@ -1,0 +1,114 @@
+[33mcommit 39d9b510de8c3d9f726803d6bd2ebca660885214[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Sat Oct 11 12:16:57 2025 -0600
+
+    modificacion de nuevo estatus Parcialmente entregado y adicion de correciones al proceso
+
+[33mcommit da7f953881591bb045c459231a918dcfa24533ce[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Sat Oct 4 12:47:39 2025 -0600
+
+    Correccion del grid y diversas correciones, estado mas estable actualmente -LTORRES
+
+[33mcommit c485dc9881ee697caf1caf3e09f02951e55ce4dd[m[33m ([m[1;31morigin/correccion-busqueda[m[33m, [m[1;32mcorreccion-busqueda[m[33m)[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Fri Sep 12 17:58:40 2025 -0600
+
+    logs que dan problemas
+
+[33mcommit 0e830f24547fed651cf01c2ab225cc728bc072f0[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Fri Sep 12 17:22:21 2025 -0600
+
+    Corrección a consulta de busqueda con boton de ver pendiente agregado, falta optimizar el proceso en desarrollo futuro
+
+[33mcommit 99e05742484d666579aa6f140c076a7ee839478d[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Tue Sep 9 16:44:28 2025 -0600
+
+    Creacion de tarea programada con node-cron ademas de corrección en rutas y logs para debbugear.
+
+[33mcommit 4a16c319fa28e32773a66e6e5e9d9c808c5eb0a4[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Fri Sep 5 14:52:32 2025 -0600
+
+    Correcion total a problema de consulta de datos principal, además elimine el modulo de busqueda de bordero ya que no se necesita para este desarrollo
+
+[33mcommit 26c29cff7eee56858b17d37d6bb6f415028e3707[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Thu Sep 4 16:47:43 2025 -0600
+
+    ultima versión 04-09-2025
+
+[33mcommit b52dcc81efbcedd73889eca45b175d567c22ad52[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Sep 1 17:21:37 2025 -0600
+
+    Modulo de busqueda por bordero agregado, logica de agrupación al controlador de busqueda para filtardo de resultados mas precisa
+
+[33mcommit dddd9027d8cc5dbf0712dc2021ebb07a8b384368[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Sep 1 14:41:14 2025 -0600
+
+    Correcion en Consultas, Logs, y Eliminación de codigo innecesario (vistas), implementación de modal para vales pendientes.
+
+[33mcommit 845570a22467c0c32f00a50ddbba22e5c6d567f5[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Sat Aug 30 12:16:09 2025 -0600
+
+    Obtimización de procesos se cambio el proceso de la funcion searchcontroller.js para optimizar su tiempo de respuesta
+
+[33mcommit e8664989feead85174b1e98f2b06b7b2e46eb475[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Fri Aug 29 17:58:27 2025 -0600
+
+    Correcciones generales en log, y estructura de proyecto, adémas se implemento logica de vales
+
+[33mcommit c798fccb9e6ba43105cf8e76326a998a0bee581e[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Aug 25 16:12:20 2025 -0600
+
+    Agregue logica de status y agregue la nueva columna de chofer, junto con el nombre del mismo LTORRES
+
+[33mcommit 6469198cc4b7aa3794af95a17a0e99c75a6ad047[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Wed Jul 9 14:12:58 2025 -0600
+
+    Correcion al index y contolador, aumento de tabla vales y status de vales
+
+[33mcommit 4f7c91194f9b58f87c5b1896f6086cb761d188ca[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Jul 7 16:00:11 2025 -0600
+
+    node modules removidos
+
+[33mcommit fd38e8d4b19145a570e3148f8b046fd806983043[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Jul 7 15:58:21 2025 -0600
+
+    .env removido
+
+[33mcommit 659c1f654e608c532abc7aae910caccba038ae92[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Jul 7 15:54:44 2025 -0600
+
+    Cambios leves en el .gitignore
+
+[33mcommit 617f66dc8036dc71f70855b6933d581cca0b6c80[m
+Merge: dc6bd0a d97d29c
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Jul 7 15:50:47 2025 -0600
+
+    Merge branch 'main' of https://github.com/elluistorres/Sincronizaci-n-de-bases-de-datos-para-pedidos
+
+[33mcommit dc6bd0a2a3af6a1095bbc01a01d635266b9e2c0b[m
+Author: Luis Alberto Torres <luiscronos2209@gmail.com>
+Date:   Mon Jul 7 15:42:54 2025 -0600
+
+    Base de proyecto de sincronizacion, con front end -Luis Torres
+
+[33mcommit d97d29cf482a06cb06309d3674255d776291d382[m
+Author: elluistorres <141665271+elluistorres@users.noreply.github.com>
+Date:   Sat Jul 5 13:34:02 2025 -0600
+
+    Initial commit
