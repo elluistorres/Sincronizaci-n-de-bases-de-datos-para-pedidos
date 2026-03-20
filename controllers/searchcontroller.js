@@ -108,8 +108,12 @@ async function searchRecords(filters) {
                             type: QueryTypes.SELECT
                         }),
                         sequelize.query(`
-                            SELECT A.VAL_NUMERO, A.VAL_STATUS, B.VAD_MODOENTREGA 
-                            FROM VALES AS A INNER JOIN VALES_DETALLE AS B ON A.VAL_DOCORIGINAL = B.VAD_DOCORIGINAL AND A.VAL_SERIEORIGINAL = B.VAD_SERIEORIGINAL
+                            SELECT DISTINCT A.VAL_NUMERO, B.VAD_MODOENTREGA
+                            FROM VALES AS A
+                            INNER JOIN VALES_DETALLE AS B
+                                ON B.VAD_NUMERO = A.VAL_NUMERO
+                                AND B.VAD_FILIAL = A.VAL_FILIAL
+                                AND B.VAD_IDANO = A.VAL_IDANO
                             WHERE A.VAL_DOCORIGINAL = :docto
                                 AND A.VAL_SERIEORIGINAL = :serie
                                 AND A.VAL_STATUS IN ('A')
@@ -121,14 +125,14 @@ async function searchRecords(filters) {
                         })
                     ]);
                     registro.statusGeneral = estatus[0]?.statusGeneral || null;
-                    registro.valesPendientes = vales.map(v => v.VAL_NUMERO);
-                    registro.statusVale = vales.map(v => v.VAL_STATUS);
+                    registro.valesPendientes = [...new Set(vales.map(v => v.VAL_NUMERO))];
+                    registro.tipoentrega = vales.map(v => v.VAD_MODOENTREGA);
 
                 } catch (err) {
                     logger.warn(`Error en consultas para ${registro.docto}-${registro.serie}: ${err.message}`);
                     registro.statusGeneral = null;
                     registro.valesPendientes = null;
-                    registro.statusVale = null;
+                    registro.tipoentrega = null;
                 }
                 return registro;
             })

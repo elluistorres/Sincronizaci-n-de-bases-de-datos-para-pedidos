@@ -32,13 +32,14 @@ async function valesinfocontroller(vale, filial, docto, serie) {
         A.VAL_TELEFONO, 
         B.VAD_CODIGO, 
         B.VAD_DESCRIPCION, 
+        B.VAD_MODOENTREGA,
         (B.VAD_VENDIDO - B.VAD_CANTIDAD - B.VAD_ENTREGATUBERIA) - B.VAD_ENTREGAPREVIA AS PENDIENTE
       FROM VALES AS A
       INNER JOIN VALES_DETALLE AS B 
         ON A.VAL_NUMERO = B.VAD_NUMERO 
         AND A.VAL_FILIAL = B.VAD_FILIAL
         AND A.VAL_IDANO = B.VAD_IDANO
-      WHERE A.VAL_STATUS = 'A' 
+      WHERE A.VAL_STATUS IN ('A', 'P') 
         AND A.VAL_NUMERO = :vale 
         AND A.VAL_FILIAL = :filial 
         AND A.VAL_SERIEORIGINAL = :serie 

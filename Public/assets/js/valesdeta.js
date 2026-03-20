@@ -35,6 +35,7 @@ window.addEventListener('cargarDetalleVale', async function(e) {
                                 <th>Vale</th>
                                 <th>Descripción</th>
                                 <th>Pendiente</th>
+                                <th>Tipo de Entrega</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -43,6 +44,7 @@ window.addEventListener('cargarDetalleVale', async function(e) {
                                     <td>${item.VAL_NUMERO}</td>
                                     <td>${item.VAD_DESCRIPCION}</td>
                                     <td>${item.PENDIENTE}</td>
+                                    <td>${item.VAD_MODOENTREGA}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
